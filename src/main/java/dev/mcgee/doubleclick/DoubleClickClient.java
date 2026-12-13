@@ -4,7 +4,6 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.world.ClientWorld;
 import net.minecraft.particle.ParticleTypes;
 
 /**
@@ -40,9 +39,8 @@ public final class DoubleClickClient implements ClientModInitializer {
     }
 
     private void showPulse(MinecraftClient client, int pulseNumber) {
-        ClientWorld world = client.world;
         ClientPlayerEntity player = client.player;
-        if (world == null || player == null) {
+        if (player == null || client.world == null) {
             return;
         }
 
@@ -55,10 +53,8 @@ public final class DoubleClickClient implements ClientModInitializer {
             double x = player.getX() + Math.cos(angle) * radius;
             double z = player.getZ() + Math.sin(angle) * radius;
 
-            world.addParticle(
+            client.particleManager.addParticle(
                     ParticleTypes.END_ROD,
-                    false,
-                    true,
                     x,
                     y,
                     z,
