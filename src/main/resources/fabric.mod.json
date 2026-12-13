@@ -3,7 +3,7 @@
   "id": "doubleclick",
   "version": "${version}",
   "name": "DoubleClick",
-  "description": "One extra client-side axe attack attempt when you click a player actively blocking with a shield.",
+  "description": "Automatic visual-only two-pulse timing demo with no cooldown or keybind.",
   "authors": ["mcgee"],
   "contact": {
     "sources": "https://github.com/cooolguy2859/DoubleClick"
@@ -15,9 +15,6 @@
       "dev.mcgee.doubleclick.DoubleClickClient"
     ]
   },
-  "mixins": [
-    "doubleclick.mixins.json"
-  ],
   "depends": {
     "fabricloader": ">=0.18.4",
     "minecraft": "~1.21.11",
