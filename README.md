@@ -1,28 +1,24 @@
 # DoubleClick
 
-A client-side Fabric mod for Minecraft Java 1.21.11.
+Client-side Fabric mod for Minecraft Java 1.21.11 using Java 21.
 
 ## Behavior
 
-When enabled, if you click a player who is actively blocking with a shield while holding an axe, the mod invokes the normal client attack action one additional time during that client tick.
-
-- One extra attack attempt per qualifying click.
-- Only activates when the crosshair target is a player actively using a shield.
-- Only activates while the local player holds an axe.
-- Press **H** to enable or disable the feature.
-- Does not change attack reach, cooldowns, damage, or network packets.
-- Server-side cooldowns and server rules still apply.
-
-This is a client-side input helper. Check the rules of the server you play on before using it.
+- No keybind or toggle.
+- When you swing an axe at a living entity that is actively blocking with a shield, DoubleClick queues one follow-up attack.
+- The follow-up runs through Minecraft's normal client attack path two subsequent client ticks later.
+- No additional mod cooldown is applied; each qualifying manual attack queues its own single follow-up.
+- The follow-up is only sent if the same entity is still under the crosshair and the player is still holding an axe.
+- Vanilla Minecraft attack handling and server-side rules still apply.
 
 ## Build
 
-Requires JDK 21. From the project root run:
+Requires JDK 21 and Gradle. Run:
 
 ```bash
 gradle build
 ```
 
-The remapped mod JAR is written to `build/libs/DoubleClick-1.0.0.jar`.
+The remapped JAR is written to `build/libs/DoubleClick-1.0.0.jar`.
 
-GitHub Actions also builds the project on each push to `main`. Download the JAR from the **DoubleClick-Fabric-1.21.11** workflow artifact.
+GitHub Actions also builds the mod on each pull request and push to main. Download the `DoubleClick-Fabric-1.21.11` artifact from the workflow run.
