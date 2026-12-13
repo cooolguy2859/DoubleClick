@@ -3,18 +3,16 @@
   "id": "doubleclick",
   "version": "${version}",
   "name": "DoubleClick",
-  "description": "Automatic visual-only two-pulse timing demo with no cooldown or keybind.",
+  "description": "Queues one normal follow-up attack after an axe hit on a shield-blocking living entity.",
   "authors": ["mcgee"],
   "contact": {
     "sources": "https://github.com/cooolguy2859/DoubleClick"
   },
   "license": "MIT",
   "environment": "client",
-  "entrypoints": {
-    "client": [
-      "dev.mcgee.doubleclick.DoubleClickClient"
-    ]
-  },
+  "mixins": [
+    "doubleclick.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.18.4",
     "minecraft": "~1.21.11",
