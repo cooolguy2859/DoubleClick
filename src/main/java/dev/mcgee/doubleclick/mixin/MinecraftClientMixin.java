@@ -66,7 +66,7 @@ public abstract class MinecraftClientMixin {
         }
     }
 
-    @Inject(method = "tick", at = @At("TAIL"))
+    @Inject(method = "tick", at = @At("HEAD"))
     private void doubleclick$processQueuedAttacks(CallbackInfo ci) {
         if (doubleclick$queuedAttacks.isEmpty()) {
             return;
