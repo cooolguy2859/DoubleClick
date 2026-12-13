@@ -1,21 +1,21 @@
 # DoubleClick
 
-A client-side Fabric mod for Minecraft Java 1.21.11.
+Client-side Fabric mod for Minecraft Java 1.21.11 (Java 21).
 
 ## Behavior
 
-This is an automatic, visual-only timing demo.
+- No keybind or manual activation toggle.
+- When the player starts a normal attack while holding an axe and the crosshair target is a living entity actively blocking with a shield, the mod queues one follow-up.
+- The follow-up invokes Minecraft's normal client attack path exactly 2 client ticks later.
+- There is no mod-added cooldown. Each qualifying manual axe attack can queue its own single follow-up.
+- The same target must still be under the crosshair when the queued follow-up runs.
+- It does not change reach, damage values, attack packets, or the server's own cooldown and protection rules.
 
-- No keybind or manual activation is required.
-- The first cosmetic particle ring appears as soon as you enter a world.
-- A second ring appears exactly 2 client ticks later.
-- The sequence restarts immediately after the second ring; there is no cooldown.
-- It uses End Rod particles around the local player.
-- It does not inspect targets, detect shields or axe swings, invoke attacks, deal damage, or send combat packets.
+Check the rules of the server you play on before using client-side combat automation.
 
 ## Build
 
-Requires JDK 21 and Gradle 9.2 or newer. From the project root run:
+Requires JDK 21 and Gradle 9.2 or newer:
 
 ```bash
 gradle build
@@ -23,4 +23,4 @@ gradle build
 
 The remapped mod JAR is written to `build/libs/DoubleClick-1.0.0.jar`.
 
-GitHub Actions builds the project on pull requests and pushes to `main`. Download the JAR from the **DoubleClick-Fabric-1.21.11** workflow artifact.
+GitHub Actions builds the project on pushes and pull requests. The workflow artifact is named **DoubleClick-Fabric-1.21.11**.
