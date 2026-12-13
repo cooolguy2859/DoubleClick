@@ -3,7 +3,7 @@
   "id": "doubleclick",
   "version": "${version}",
   "name": "DoubleClick",
-  "description": "One extra client-side axe attack attempt when you click a player actively blocking with a shield.",
+  "description": "Queues one normal follow-up attack two client ticks after an axe swing against a shield-blocking target.",
   "authors": ["mcgee"],
   "contact": {
     "sources": "https://github.com/cooolguy2859/DoubleClick"
