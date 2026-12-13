@@ -57,6 +57,8 @@ public final class DoubleClickClient implements ClientModInitializer {
 
             world.addParticle(
                     ParticleTypes.END_ROD,
+                    false,
+                    true,
                     x,
                     y,
                     z,
