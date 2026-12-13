@@ -2,17 +2,19 @@
   "schemaVersion": 1,
   "id": "doubleclick",
   "version": "${version}",
-  "name": "DoubleClick",
-  "description": "Queues one normal follow-up attack after an axe hit on a shield-blocking living entity.",
+  "name": "DoubleClick Visual Test",
+  "description": "A non-combat two-pulse timing demonstration.",
   "authors": ["mcgee"],
   "contact": {
     "sources": "https://github.com/cooolguy2859/DoubleClick"
   },
   "license": "MIT",
   "environment": "client",
-  "mixins": [
-    "doubleclick.mixins.json"
-  ],
+  "entrypoints": {
+    "client": [
+      "dev.mcgee.doubleclick.DoubleClickClient"
+    ]
+  },
   "depends": {
     "fabricloader": ">=0.18.4",
     "minecraft": "~1.21.11",
