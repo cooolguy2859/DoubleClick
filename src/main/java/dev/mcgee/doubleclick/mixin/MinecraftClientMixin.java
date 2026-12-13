@@ -3,6 +3,7 @@ package dev.mcgee.doubleclick.mixin;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.AxeItem;
@@ -25,6 +26,7 @@ import java.util.List;
 @Mixin(MinecraftClient.class)
 public abstract class MinecraftClientMixin {
     @Shadow @Nullable public ClientPlayerEntity player;
+    @Shadow @Nullable public ClientWorld world;
     @Shadow @Nullable public Screen currentScreen;
     @Shadow @Nullable public HitResult crosshairTarget;
 
@@ -71,10 +73,8 @@ public abstract class MinecraftClientMixin {
      */
     @Inject(method = "tick", at = @At("HEAD"))
     private void doubleclick$processQueuedAttacks(CallbackInfo ci) {
-        if (player == null || player.getWorld() == null || currentScreen != null) {
-            if (player == null || player.getWorld() == null) {
-                doubleclick$queuedAttacks.clear();
-            }
+        if (player == null || world == null || currentScreen != null) {
+            doubleclick$queuedAttacks.clear();
             return;
         }
 
@@ -98,13 +98,13 @@ public abstract class MinecraftClientMixin {
 
     @Unique
     private void doubleclick$performFollowUp(int targetEntityId) {
-        if (player == null || currentScreen != null
+        if (player == null || world == null || currentScreen != null
                 || !(player.getMainHandStack().getItem() instanceof AxeItem)
                 || !(crosshairTarget instanceof EntityHitResult entityHit)) {
             return;
         }
 
-        Entity target = player.getWorld().getEntityById(targetEntityId);
+        Entity target = world.getEntityById(targetEntityId);
         if (!(target instanceof LivingEntity) || !target.isAlive()
                 || entityHit.getEntity().getId() != targetEntityId) {
             return;
