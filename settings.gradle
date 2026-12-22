@@ -6,4 +6,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = "DoubleClick"
+rootProject.name = "LSNPlusAddon"
