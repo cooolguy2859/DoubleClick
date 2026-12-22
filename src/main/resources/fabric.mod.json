@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "doubleclick",
+  "id": "lsnplusaddon",
   "version": "${version}",
-  "name": "DoubleClick",
-  "description": "One extra client-side axe attack attempt when you click a player actively blocking with a shield.",
+  "name": "LSN+ Addon",
+  "description": "A client-side two-pulse visual timing test with configurable controls and settings.",
   "authors": ["mcgee"],
   "contact": {
     "sources": "https://github.com/cooolguy2859/DoubleClick"
@@ -12,16 +12,13 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "dev.mcgee.doubleclick.DoubleClickClient"
+      "dev.mcgee.lsnplusaddon.LSNPlusAddonClient"
     ]
   },
-  "mixins": [
-    "doubleclick.mixins.json"
-  ],
   "depends": {
-    "fabricloader": ">=0.18.4",
-    "minecraft": "~1.21.11",
-    "java": ">=21",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
     "fabric-api": "*"
   }
 }
