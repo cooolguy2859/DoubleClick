@@ -1,8 +1,8 @@
-name: Build DoubleClick
+name: Build LSN+ Addon 26.3
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "lsn-plus-addon/26.3-visual-demo" ]
   pull_request:
   workflow_dispatch:
 
@@ -16,24 +16,24 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Set up Java 21
-        uses: actions/setup-java@v4
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
 
       - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "9.9.3"
+          gradle-version: "9.6.0"
 
-      - name: Build Fabric mod
+      - name: Build LSN+ Addon
         run: gradle build --no-daemon
 
       - name: Upload compiled mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: DoubleClick-Fabric-1.21.11
-          path: build/libs/DoubleClick-*.jar
+          name: LSN-Plus-Addon-Fabric-26.3
+          path: build/libs/LSNPlusAddon-*.jar
           if-no-files-found: error
           retention-days: 30
