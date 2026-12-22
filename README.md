@@ -1,28 +1,25 @@
-# DoubleClick
+# LSN+ Addon — Minecraft 26.3
 
-A client-side Fabric mod for Minecraft Java 1.21.11.
+Client-side Fabric visual timing tester.
 
-## Behavior
+## Included
 
-When enabled, if you click a player who is actively blocking with a shield while holding an axe, the mod invokes the normal client attack action one additional time during that client tick.
+- Configurable keybind to run a visual timing sequence (default: F8).
+- Configurable keybind to open the settings screen (default: F9).
+- A first action-bar pulse, followed by a second pulse exactly two client ticks later.
+- Settings screen with toggles for debug messages and action-bar feedback.
+- JSON configuration saved to `config/lsn-plus-addon.json`.
 
-- One extra attack attempt per qualifying click.
-- Only activates when the crosshair target is a player actively using a shield.
-- Only activates while the local player holds an axe.
-- Press **H** to enable or disable the feature.
-- Does not change attack reach, cooldowns, damage, or network packets.
-- Server-side cooldowns and server rules still apply.
+## Scope
 
-This is a client-side input helper. Check the rules of the server you play on before using it.
+This is a generic, non-combat visual timing demo. It does not inspect weapons, targets, shield states, attack input, or entities. It does not animate or execute attacks, deal damage, or send gameplay packets.
 
 ## Build
 
-Requires JDK 21. From the project root run:
+Minecraft 26.3, Java 25, Gradle 9.6.0, Fabric Loom 1.17.21, Fabric Loader 0.20.1, Fabric API 0.170.0+26.3.
 
 ```bash
 gradle build
 ```
 
-The remapped mod JAR is written to `build/libs/DoubleClick-1.0.0.jar`.
-
-GitHub Actions also builds the project on each push to `main`. Download the JAR from the **DoubleClick-Fabric-1.21.11** workflow artifact.
+The JAR is written to `build/libs/LSNPlusAddon-1.0.0.jar`.
